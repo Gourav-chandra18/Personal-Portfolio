@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gourav Chandra | Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080812;
+  color: #fff;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== INTERACTIVE CURSOR GLOW ===== */
+
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  transition: transform 0.08s linear;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+
+.particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+
+  from {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ===== BLACK & WHITE ANIMATED BACKGROUND ===== */
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,0.4) 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, rgba(200,200,200,0.35) 0%, transparent 45%),
+    radial-gradient(circle at 65% 75%, rgba(180,180,180,0.3) 0%, transparent 50%);
+  animation: premiumFlow 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(200,200,200,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 25% 55%, rgba(170,170,170,0.25) 0%, transparent 45%);
+  animation: premiumFlow2 18s ease-in-out infinite alternate;
+}
+
+@keyframes premiumFlow {
+
+  0% {
+    transform: translate(0%,0%) rotate(0deg) scale(1);
+  }
+
+  100% {
+    transform: translate(3%,-3%) rotate(2deg) scale(1.02);
+  }
+}
+
+@keyframes premiumFlow2 {
+
+  0% {
+    transform: translate(0%,0%) rotate(0deg) scale(1);
+  }
+
+  100% {
+    transform: translate(-3%,3%) rotate(-2deg) scale(1.03);
+  }
+}
+
+/* ===== NAVBAR ===== */
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 40px;
+  background: rgba(8,8,18,0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+nav h1 {
+  background: linear-gradient(90deg,#e0e0e0,#ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+section {
+  padding: 100px 40px 60px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h2 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.hero h2 span {
+  background: linear-gradient(90deg,#ffffff,#d0d0d0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h3 {
+  font-size: 1.5rem;
+  color: #e0e0e0;
+  margin-bottom: 20px;
+  min-height: 30px;
+}
+
+.hero p {
+  color: #bbb;
+  max-width: 600px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#e0e0e0,#ffffff);
+  color: #080812;
+  text-decoration: none;
+  margin-right: 10px;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #e0e0e0;
+  color: #ffffff;
+}
+
+h2.title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.skills-grid {
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+}
+
+.projects-grid {
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+}
+
+/* ===== CARDS ===== */
+
+.card {
+  background: rgba(20,20,25,0.85);
+  border: 1.5px solid rgba(200,200,200,0.2);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  transition: 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(224,224,224,0.5);
+  box-shadow: 0 0 30px rgba(200,200,200,0.2);
+}
+
+.card h3 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #d0d0d0;
+  margin-bottom: 10px;
+}
+
+.tags span {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 4px 5px 4px 0;
+  background: rgba(200,200,200,0.15);
+  color: #e8e8e8;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 10px;
+  color: #e0e0e0;
+  text-decoration: none;
+}
+
+form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form input,
+form textarea {
+  padding: 12px;
+  background: rgba(30,30,40,0.8);
+  border: 1.5px solid rgba(200,200,200,0.2);
+  border-radius: 10px;
+  color: #fff;
+}
+
+form button {
+  padding: 12px;
+  background: linear-gradient(90deg,#e0e0e0,#ffffff);
+  border: none;
+  border-radius: 10px;
+  color: #080812;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+}
+
+@media (max-width:600px){
+
+  nav{
+    padding:10px 20px;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  nav ul{
+    gap:15px;
+    font-size:0.9rem;
+  }
+
+  .hero h2{
+    font-size:2.2rem;
+  }
+
+  section{
+    padding:80px 20px 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor-glow"></div>
+
+<nav>
+  <h1>Gourav Chandra</h1>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+
+  <h2>
+    Hi, I'm <span>Gourav Chandra</span>
+  </h2>
+
+  <h3 id="typing"></h3>
+
+  <p>
+    A passionate Full Stack Developer building modern, performant web applications using the MERN stack and modern web technologies.
+  </p>
+
+  <div>
+    <a href="Resume_Gourav.pdf" class="btn" download>
+      Download Resume
+    </a>
+
+    <a href="#contact" class="btn btn-outline">
+      Contact Me
+    </a>
+  </div>
+</section>
+
+<section id="about">
+
+  <h2 class="title">
+    About Me
+  </h2>
+
+  <div class="card">
+
+    <p>
+      I'm a Computer Science student & Full Stack Developer with hands-on experience in building real-world projects using React, Node.js, Express, and MongoDB.
+    </p>
+
+    <br>
+
+    <p>
+      <strong>🎓 Education:</strong>
+      B.Tech in Computer Science
+    </p>
+
+    <p>
+      <strong>💼 Internship:</strong>
+      Full Stack Developer Intern
+    </p>
+
+    <p>
+      <strong>🎯 Goal:</strong>
+      Become a Senior Software Engineer
+    </p>
+
+  </div>
+</section>
+
+<section id="skills">
+
+  <h2 class="title">
+    My Skills
+  </h2>
+
+  <div class="grid skills-grid">
+
+    <div class="card">
+      <h3>Frontend</h3>
+      <p>HTML, CSS, JavaScript, React.js</p>
+    </div>
+
+    <div class="card">
+      <h3>Backend</h3>
+      <p>Node.js, Express.js</p>
+    </div>
+
+    <div class="card">
+      <h3>Database</h3>
+      <p>MongoDB, MySQL</p>
+    </div>
+
+    <div class="card">
+      <h3>Tools</h3>
+      <p>Git, GitHub, VS Code</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+
+  <h2 class="title">
+    My Projects
+  </h2>
+
+  <div class="grid projects-grid" id="projects-list"></div>
+
+</section>
+
+<section id="contact">
+
+  <h2 class="title">
+    Contact Me
+  </h2>
+
+  <form id="contactForm">
+
+    <input type="text" id="name" placeholder="Your Name" required />
+
+    <input type="email" id="email" placeholder="Your Email" required />
+
+    <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+
+    <button type="submit">
+      Send Message 🚀
+    </button>
+
+  </form>
+
+</section>
+
+<footer>
+  © 2025 Gourav Chandra
+</footer>
+
+<script>
+
+// ===== TYPING EFFECT =====
+
+const roles = [
+  "Full Stack Developer",
+  "MERN Developer",
+  "Problem Solver",
+  "Tech Enthusiast"
+];
+
+let i = 0;
+let j = 0;
+let current = "";
+let isDeleting = false;
+
+const typingEl =
+document.getElementById("typing");
+
+function type(){
+
+  current = roles[i];
+
+  typingEl.textContent =
+  isDeleting
+  ? current.substring(0,j--)
+  : current.substring(0,j++);
+
+  if(!isDeleting &&
+     j === current.length + 1){
+
+      isDeleting = true;
+
+      setTimeout(type,1500);
+
+      return;
+  }
+
+  if(isDeleting && j === 0){
+
+    isDeleting = false;
+
+    i = (i + 1) % roles.length;
+  }
+
+  setTimeout(type,isDeleting ? 50 : 120);
+}
+
+type();
+
+
+// ===== PROJECTS =====
+
+const fallback = [
+
+{
+title:"E-Commerce Site",
+description:"MERN stack shopping app with cart & checkout.",
+tech:["React","Node","MongoDB"],
+github:"https://github.com/Gourav-chandra18",
+live:"#"
+},
+
+{
+title:"Chat App",
+description:"Real-time chat with Socket.io & Express.",
+tech:["React","Socket.io","Node"],
+github:"https://github.com/Gourav-chandra18",
+live:"#"
+},
+
+{
+title:"Portfolio Website",
+description:"Personal portfolio built with HTML/CSS/JS + Node.",
+tech:["HTML","CSS","JS","Node"],
+github:"https://github.com/Gourav-chandra18/portfolio",
+live:"#"
+}
+
+];
+
+function render(list){
+
+const container =
+document.getElementById("projects-list");
+
+container.innerHTML = list.map(p => `
+
+<div class="card">
+
+<h3>${p.title}</h3>
+
+<p>${p.description}</p>
+
+<div class="tags">
+
+${(p.tech || [])
+.map(t => `<span>${t}</span>`)
+.join("")}
+
+</div>
+
+<a href="${p.github}" target="_blank">
+GitHub
+</a>
+
+<a href="${p.live}" target="_blank">
+Live Demo
+</a>
+
+</div>
+
+`).join("");
+
+}
+
+render(fallback);
+
+
+// ===== CURSOR GLOW =====
+
+const glow =
+document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",(e)=>{
+
+glow.style.left =
+e.clientX + "px";
+
+glow.style.top =
+e.clientY + "px";
+
+});
+
+
+// ===== FLOATING PARTICLES =====
+
+for(let i = 0; i < 40; i++){
+
+const particle =
+document.createElement("div");
+
+particle.classList.add("particle");
+
+particle.style.left =
+Math.random() * window.innerWidth + "px";
+
+particle.style.animationDuration =
+(Math.random() * 10 + 10) + "s";
+
+particle.style.opacity =
+Math.random();
+
+particle.style.width =
+particle.style.height =
+(Math.random() * 4 + 2) + "px";
+
+document.body.appendChild(particle);
+
+}
+
+
+// ===== 3D CARD EFFECT =====
+
+const cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+card.addEventListener("mousemove",(e)=>{
+
+const rect =
+card.getBoundingClientRect();
+
+const x =
+e.clientX - rect.left;
+
+const y =
+e.clientY - rect.top;
+
+const rotateY =
+((x / rect.width) - 0.5) * 12;
+
+const rotateX =
+((y / rect.height) - 0.5) * -12;
+
+card.style.transform = `
+perspective(1000px)
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+translateY(-5px)
+`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform =
+"perspective(1000px) rotateX(0) rotateY(0)";
+
+});
+
+});
+
+
+// ===== CONTACT FORM =====
+
+document.getElementById("contactForm")
+.addEventListener("submit", async(e)=>{
+
+e.preventDefault();
+
+alert("Message Sent Successfully!");
+
+e.target.reset();
+
+});
+
+</script>
+
+</body>
+</html>
